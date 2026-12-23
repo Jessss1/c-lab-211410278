@@ -2,7 +2,7 @@
 #define GRADE_H
 
 /* ★ 請改成你的學號與姓名(會顯示在網頁上) */
-#define AUTHOR "學號 000000000 王小明"
+#define AUTHOR "學號 211410278 郭紀清"
 
 #define MAX_N 100
 
@@ -22,8 +22,8 @@ int count_pass(int a[], int n);
 void min_max(int a[], int n, int *min, int *max);
 
 /* Level 4 傳值 vs 傳址 */
-void swap_by_value(int x, int y);  /* 傳值:函式內交換,外面看不到 */
-void swap(int *x, int *y);         /* 傳址:真的交換呼叫端的變數 */
+void swap_by_value(int x, int y); /* 傳值:函式內交換,外面看不到 */
+void swap(int *x, int *y);        /* 傳址:真的交換呼叫端的變數 */
 
 /* Level 5 泡沫排序(由小到大),必須使用 swap() */
 void bubble_sort(int a[], int n);

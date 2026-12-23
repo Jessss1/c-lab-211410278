@@ -6,18 +6,22 @@
 #include "grade.h"
 
 /* ===== Level 1:運算 + 迴圈 ===== */
-int sum_scores(int a[], int n)
-{
-    /* TODO: 用 for 迴圈把 a[0] ~ a[n-1] 加總 */
-    return 0;
-}
+int sum_scores(int a[], int n)      // a 存放分數，n 是人數，函式會回傳整數總分。
+{                                   // 開始計算總分。
+    int sum = 0;                    // 還沒加進任何分數，所以總分從 0 開始。
+    for (int i = 0; i < n; i++) {   // 從索引 0 開始，每次加 1，依序讀到索引 n - 1。
+        sum += a[i];                // 把目前的分數加進總分，等同於 sum = sum + a[i]。
+    }                               // 這一筆加完後，執行 i++，再檢查 i < n。
+    return sum;                     // 回傳總分。若 n 為 0，迴圈不會執行，總分就是 0。
+}                                   // sum_scores 函式結束。
 
-double average(int sum, int n)
-{
-    /* TODO: n 為 0 時回傳 0.0;否則回傳平均
-     * 想一想:sum / n 和 (double)sum / n 有什麼不同? */
-    return 0.0;
-}
+double average(int sum, int n)      // 接收總分 sum 和人數 n，回傳可帶小數的平均分數。
+{                                   // 開始計算平均。
+    if (n == 0) {                   // 先檢查人數是否為 0，因為除數不能是 0。
+        return 0.0;                 // 沒有人時直接回傳 0.0，函式在這裡結束。
+    }                               // 只有 n 不為 0 時才會繼續往下算。
+    return (double)sum / n;         // 先把總分轉成浮點數再相除，例如 7 除以 2 會得到 3.5。
+}                                   // average 函式結束。
 
 /* ===== Level 2:分支 ===== */
 char grade_letter(int score)
