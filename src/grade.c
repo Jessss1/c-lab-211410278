@@ -40,17 +40,37 @@ char grade_letter(int score)        // 接收整數分數 score，回傳一個�
 }                                   // grade_letter 函式結束。
 
 /* ===== Level 3:陣列 + 傳址 ===== */
-int count_pass(int a[], int n)
-{
-    /* TODO */
-    return 0;
-}
+int count_pass(int a[], int n)      // a 存放分數，n 是人數，函式會回傳及格人數。
+{                                   // 開始統計及格人數。
+    int count = 0;                  // 還沒檢查任何分數，先將及格人數設為 0。
+    for (int i = 0; i < n; i++) {   // 從索引 0 到 n - 1，逐一檢查每個人的分數。
+        if (a[i] >= 60) {           // 分數達到 60 分就算及格，剛好 60 分也算。
+            count++;                // 及格人數加 1，等同於 count = count + 1。
+        }                           // 如果分數低於 60 分，count 就維持原值。
+    }                               // 處理完這筆分數後，將 i 加 1，再檢查是否還有下一筆。
+    return count;                   // 回傳全部分數中達到及格標準的人數。
+}                                   // count_pass 函式結束。
 
-void min_max(int a[], int n, int *min, int *max)
-{
-    /* TODO: 先令 *min = *max = a[0],再用迴圈更新
-     * 想一想:為什麼這裡要用 *min 而不是 min? */
-}
+void min_max(int a[], int n, int min[], int max[])  // 用陣列語法接收分數和兩個輸出位置。C 的陣列參數仍是指標。
+{                                   // 先用一般整數找出最低分和最高分。
+    if (n <= 0) {                   // 沒有分數時，不能讀取第一筆資料 a[0]。
+        return;                     // 直接結束函式，保留原本的輸出值。
+    }                               // 有分數時才繼續往下算。
+
+    int lowest = a[0];              // 先把第一筆分數當成目前的最低分。
+    int highest = a[0];             // 只看過一筆分數，所以它也是目前的最高分。
+    for (int i = 1; i < n; i++) {   // 第一筆已經用過，從索引 1（第二筆）開始比較。
+        if (a[i] < lowest) {        // 檢查這筆分數是否比目前的最低分還低。
+            lowest = a[i];          // 如果更低，就用這筆分數更新 lowest。
+        }                           // 分數相同或更高時，lowest 維持原值。
+        if (a[i] > highest) {       // 檢查這筆分數是否比目前的最高分還高。
+            highest = a[i];         // 如果更高，就用這筆分數更新 highest。
+        }                           // 分數相同或更低時，highest 維持原值。
+    }                               // 兩項比較都完成後，繼續檢查下一筆分數。
+
+    min[0] = lowest;                // 把最低分寫回主程式提供的第一個輸出位置。
+    max[0] = highest;               // 把最高分寫回主程式提供的第二個輸出位置。
+}                                   // min_max 結束，主程式就能使用兩個結果。
 
 /* ===== Level 4:傳值 vs 傳址 ===== */
 void swap_by_value(int x, int y)
