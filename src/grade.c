@@ -24,11 +24,20 @@ double average(int sum, int n)      // 接收總分 sum 和人數 n，回傳可�
 }                                   // average 函式結束。
 
 /* ===== Level 2:分支 ===== */
-char grade_letter(int score)
-{
-    /* TODO: 用 if / else if 判斷等第 */
-    return '?';
-}
+char grade_letter(int score)        // 接收整數分數 score，回傳一個代表等第的字元。
+{                                   // 從最高的分數門檻開始判斷。
+    if (score >= 90) {              // 先檢查分數是否達到 90 分。
+        return 'A';                 // 90 分以上回傳 'A'，函式在這裡結束。
+    } else if (score >= 80) {       // 已知分數低於 90 分，再檢查是否達到 80 分。
+        return 'B';                 // 80 到 89 分回傳 'B'。
+    } else if (score >= 70) {       // 已知分數低於 80 分，再檢查是否達到 70 分。
+        return 'C';                 // 70 到 79 分回傳 'C'。
+    } else if (score >= 60) {       // 已知分數低於 70 分，再檢查是否達到 60 分。
+        return 'D';                 // 60 到 69 分回傳 'D'。
+    } else {                        // 前面的條件都不成立，表示分數低於 60 分。
+        return 'F';                 // 未及格，回傳 'F'。
+    }                               // 結束等第判斷。
+}                                   // grade_letter 函式結束。
 
 /* ===== Level 3:陣列 + 傳址 ===== */
 int count_pass(int a[], int n)
